@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://digital.atlas.gov.au/
+HostUrl=https://hub.arcgis.com/api/v3/datasets/97614ed98fc0419f8cb3fc1a0fa1b701_0/downloads/data?format=shp&spatialRefId=3857&where=1%3D1

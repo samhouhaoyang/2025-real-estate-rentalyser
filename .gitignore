@@ -1,0 +1,12 @@
+# Data directories
+data/raw/OSM_data/
+data/raw/ABS_ASGS_Edition_3_-_2021_Statistical_Area_Level_2/
+
+# Zip files in data/raw
+data/raw/*.zip
+
+# Python virtual environment
+.venv/
+
+# Cursor IDE files
+.cursor/
