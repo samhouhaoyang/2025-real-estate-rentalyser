@@ -1,12 +1,55 @@
-# Data directories
+# Environments / secrets
+.env
+.env.*
+.venv/
+venv/
+.python-version
+
+# Python artifacts
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.so
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE / tools
+.vscode/
+.idea/
+.cursor/
+
+# Caches / logs
+.cache/
+**/.cache/
+*.log
+
+# Data (large/generated)
 data/raw/OSM_data/
 data/raw/ABS_ASGS_Edition_3_-_2021_Statistical_Area_Level_2/
-
-# Zip files in data/raw
+data/raw/tiles/sat/
+data/raw/tiles/street/
+data/raw/UCL_2021_AUST_GDA2020_SHP/
+data_back_up/
 data/raw/*.zip
+data/raw/SA2_2021_AUST.parquet
+data/raw/SA2_VIC_clean.parquet
+data/raw/SA2_VIC.parquet
+data/analysis/**
+data/raw/**
 
-# Python virtual environment
-.venv/
+# Models / artifacts
+models/**/*.joblib
+models/**/*.pkl
+models/**/*.pt
+models/**/*.pth
+models/**/*.onnx
+models/vision/**
 
-# Cursor IDE files
-.cursor/
+# Project-specific analysis outputs
+data/analysis/*.png
+data/analysis/*.csv
