@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Map Selector - Victoria Analysis</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: url('../Livability/unimelb-banner.jpg') center 20%/cover;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .main-content {
+            display: flex;
+            min-height: 600px;
+        }
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-right: 1px solid #dee2e6;
+            overflow-y: auto;
+        }
+        .content {
+            flex: 1;
+            padding: 20px;
+            background: white;
+        }
+        .map-selector {
+            margin-bottom: 20px;
+        }
+        .map-selector h3 {
+            margin: 0 0 15px 0;
+            color: #333;
+            font-size: 1.2em;
+        }
+        .map-option {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 14px;
+            color: #495057;
+        }
+        .map-option:hover {
+            border-color: #004186;
+            background: #f8f9ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 65, 134, 0.1);
+        }
+        .map-option.active {
+            border-color: #004186;
+            background: #004186;
+            color: white;
+        }
+        .map-option .map-title {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .map-option .map-description {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        .map-container {
+            width: 100%;
+            height: 600px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .map-info {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #004186;
+        }
+        .map-info h4 {
+            margin: 0 0 10px 0;
+            color: #004186;
+        }
+        .map-info p {
+            margin: 0;
+            color: #666;
+            line-height: 1.5;
+        }
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 600px;
+            color: #666;
+            font-size: 1.1em;
+        }
+        .loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #004186;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <h1> Interactive Map Selector</h1>
+                <p>Explore Victoria's geographic data through interactive maps</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="map-selector">
+                    <h3>Select a Map</h3>
+                    <button class="map-option active" onclick="loadMap('rental', this)">
+                        <div class="map-title"> Rental Prices</div>
+                        <div class="map-description">Weekly rental prices across Victoria</div>
+                    </button>
+                    <button class="map-option" onclick="loadMap('income', this)">
+                        <div class="map-title"> Income Levels</div>
+                        <div class="map-description">Median household income by LGA</div>
+                    </button>
+                    <button class="map-option" onclick="loadMap('crime', this)">
+                        <div class="map-title"> Crime Rates</div>
+                        <div class="map-description">Crime rates per 100,000 population</div>
+                    </button>
+                    <button class="map-option" onclick="loadMap('school', this)">
+                        <div class="map-title"> School Rankings</div>
+                        <div class="map-description">School performance and rankings</div>
+                    </button>
+                    <button class="map-option" onclick="loadMap('population', this)">
+                        <div class="map-title"> Population Density</div>
+                        <div class="map-description">Population density by LGA</div>
+                    </button>
+                    <button class="map-option" onclick="loadMap('iscea', this)">
+                        <div class="map-title"> ISCEA Index</div>
+                        <div class="map-description">Index of Community Socio-Economic Advantage</div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="map-container">
+                    <div class="loading">Loading map...</div>
+                </div>
+                
+                <div class="map-info">
+                    <h4>Map Information</h4>
+                    <p id="map-description">Select a map from the sidebar to view detailed geographic data for Victoria. Each map shows different aspects of the state's demographics, economics, and social indicators.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const maps = {
+            rental: {
+                file: 'victoria_rental_lga.html',
+                title: 'Rental Prices',
+                description: 'This map shows weekly rental prices across Victoria by Local Government Area (LGA). The data helps identify affordable and expensive rental markets throughout the state.'
+            },
+            income: {
+                file: 'victoria_income_lga.html',
+                title: 'Income Levels',
+                description: 'This map displays median household income by LGA across Victoria. It provides insights into the economic prosperity and wealth distribution across different regions.'
+            },
+            crime: {
+                file: 'victoria_crime_rates_lga.html',
+                title: 'Crime Rates',
+                description: 'This map shows crime rates per 100,000 population by LGA. It helps identify areas with higher or lower crime levels across Victoria.'
+            },
+            school: {
+                file: 'victoria_school_rankings_lga.html',
+                title: 'School Rankings',
+                description: 'This map displays school performance and rankings across Victoria. It shows educational quality and performance indicators by region.'
+            },
+            population: {
+                file: 'victoria_population_density_lga.html',
+                title: 'Population Density',
+                description: 'This map shows population density by LGA across Victoria. It helps understand urban concentration and population distribution patterns.'
+            },
+            iscea: {
+                file: 'victoria_iscea_index_lga.html',
+                title: 'ISCEA Index',
+                description: 'This map displays the Index of Community Socio-Economic Advantage (ISCEA) by LGA. It provides a comprehensive measure of socio-economic status across Victoria.'
+            }
+        };
+
+        function loadMap(mapKey, buttonElement) {
+            // Update active button
+            document.querySelectorAll('.map-option').forEach(btn => btn.classList.remove('active'));
+            buttonElement.classList.add('active');
+            
+            // Show loading
+            const mapContainer = document.querySelector('.map-container');
+            mapContainer.innerHTML = '<div class="loading">Loading map...</div>';
+            
+            // Update map info
+            const mapInfo = maps[mapKey];
+            document.getElementById('map-description').textContent = mapInfo.description;
+            
+            // Load the map after a short delay for better UX
+            setTimeout(() => {
+                mapContainer.innerHTML = `<iframe src="${mapInfo.file}" title="${mapInfo.title}"></iframe>`;
+            }, 500);
+        }
+
+        // Load the first map by default
+        window.onload = function() {
+            loadMap('rental', document.querySelector('.map-option'));
+        };
+    </script>
+</body>
+</html>
