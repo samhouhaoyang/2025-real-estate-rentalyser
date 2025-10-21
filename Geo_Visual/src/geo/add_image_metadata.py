@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-为现有图片添加拍摄时间元数据
-从Google Street View metadata API获取拍摄时间信息
+Add capture date metadata to existing images.
+Fetch capture date information from the Google Street View metadata API.
 """
 
 import csv
@@ -10,7 +10,7 @@ import time
 import os
 from datetime import datetime
 
-# 读取.env文件获取API key
+# Read .env file to get API key
 def load_env():
     env_vars = {}
     try:
@@ -20,7 +20,7 @@ def load_env():
                     key, value = line.strip().split('=', 1)
                     env_vars[key] = value
     except FileNotFoundError:
-        print("未找到.env文件")
+        print("Could not find .env file")
     return env_vars
 
 env_vars = load_env()
@@ -28,7 +28,7 @@ GSV_API_KEY = env_vars.get('GSV_API_KEY')
 GSV_METADATA_URL = "https://maps.googleapis.com/maps/api/streetview/metadata"
 
 def get_street_view_metadata(lat, lon, radius=50, heading=0):
-    """获取Street View的拍摄时间信息"""
+    """Fetch capture date information from Street View metadata"""
     params = {
         'key': GSV_API_KEY,
         'location': f"{lat},{lon}",
@@ -62,16 +62,16 @@ def get_street_view_metadata(lat, lon, radius=50, heading=0):
         }
 
 def determine_season(capture_date):
-    """根据拍摄日期确定季节"""
+    """Determine season based on capture date"""
     if capture_date == 'Unknown':
         return 'Unknown'
     
     try:
-        # 解析日期 (格式: YYYY-MM)
+        # Parse date (format: YYYY-MM)
         year, month = capture_date.split('-')
         month = int(month)
         
-        # 澳大利亚季节 (南半球)
+        # Australia seasons (Southern Hemisphere)
         if month in [12, 1, 2]:
             return 'Summer'
         elif month in [3, 4, 5]:
@@ -86,15 +86,15 @@ def determine_season(capture_date):
         return 'Unknown'
 
 def add_metadata_to_manifest():
-    """为manifest文件添加拍摄时间元数据"""
+    """Add capture date metadata to the manifest file"""
     
-    # 读取现有manifest
+    # Read existing manifest
     manifest_path = "data/raw/tiles/manifest_stage_f.csv"
     output_path = "data/raw/tiles/manifest_stage_f_with_metadata.csv"
     
-    print("📊 开始为图片添加元数据...")
-    
-    # 读取POI数据获取坐标
+    print("📊 Starting to add metadata to images...")
+
+    # Read POI data to get coordinates
     poi_data = {}
     with open('data/raw/poi_coords_stage_c.csv', 'r') as f:
         reader = csv.DictReader(f)
@@ -104,9 +104,9 @@ def add_metadata_to_manifest():
                 'lon': float(row['lon'])
             }
     
-    print(f"   • 加载了 {len(poi_data)} 个POI的坐标信息")
+    print(f"   • Loaded coordinates for {len(poi_data)} POIs.")
     
-    # 处理manifest文件
+    # Process manifest file
     enhanced_records = []
     processed_count = 0
     street_view_count = 0
@@ -116,7 +116,7 @@ def add_metadata_to_manifest():
         for row in reader:
             enhanced_row = row.copy()
             
-            # 只为Street View图片添加元数据
+            # Only add metadata for Street View images
             if row['type'] == 'street' and row['status'] in ['saved', 'cached']:
                 street_view_count += 1
                 poi_id = row['poi_id']
@@ -126,27 +126,27 @@ def add_metadata_to_manifest():
                     lon = poi_data[poi_id]['lon']
                     heading = float(row.get('heading', 0))
                     
-                    print(f"   • 处理 {poi_id} (heading: {heading}°)...")
+                    print(f"   • Processing {poi_id} (heading: {heading}°)...")
                     
-                    # 获取metadata
+                    # Get metadata
                     metadata = get_street_view_metadata(lat, lon, heading=heading)
                     
-                    # 添加元数据字段
+                    # Add metadata fields
                     enhanced_row['capture_date'] = metadata['capture_date']
                     enhanced_row['pano_id'] = metadata['pano_id']
                     enhanced_row['capture_season'] = determine_season(metadata['capture_date'])
                     enhanced_row['metadata_status'] = metadata['status']
                     
-                    # API调用间隔
+                    # API call interval
                     time.sleep(0.1)
                 else:
-                    # 没有坐标信息
+                    # No coordinate info found
                     enhanced_row['capture_date'] = 'Unknown'
                     enhanced_row['pano_id'] = ''
                     enhanced_row['capture_season'] = 'Unknown'
                     enhanced_row['metadata_status'] = 'NO_COORDS'
             else:
-                # 非Street View图片或失败的图片
+                # Not a Street View image or not a valid image
                 enhanced_row['capture_date'] = 'N/A'
                 enhanced_row['pano_id'] = ''
                 enhanced_row['capture_season'] = 'N/A'
@@ -156,9 +156,9 @@ def add_metadata_to_manifest():
             processed_count += 1
             
             if processed_count % 100 == 0:
-                print(f"   • 已处理 {processed_count} 条记录...")
+                print(f"   • Processed {processed_count} records...")
     
-    # 保存增强的manifest
+    # Save the enhanced manifest
     if enhanced_records:
         fieldnames = list(enhanced_records[0].keys())
         with open(output_path, 'w', newline='', encoding='utf-8') as f:
@@ -166,20 +166,20 @@ def add_metadata_to_manifest():
             writer.writeheader()
             writer.writerows(enhanced_records)
     
-    print(f"\n✅ 元数据添加完成!")
-    print(f"   • 总记录数: {processed_count}")
-    print(f"   • Street View图片: {street_view_count}")
-    print(f"   • 输出文件: {output_path}")
+    print(f"\n✅ Metadata addition complete!")
+    print(f"   • Total records: {processed_count}")
+    print(f"   • Street View images: {street_view_count}")
+    print(f"   • Output file: {output_path}")
     
-    # 统计拍摄时间分布
+    # Show distribution of capture dates
     capture_dates = [r['capture_date'] for r in enhanced_records if r['capture_date'] not in ['Unknown', 'N/A']]
     if capture_dates:
         from collections import Counter
         date_counts = Counter(capture_dates)
-        print(f"\n📅 拍摄时间分布:")
+        print(f"\n📅 Capture date distribution:")
         for date, count in date_counts.most_common(10):
             season = determine_season(date)
-            print(f"   • {date} ({season}): {count} 张图片")
+            print(f"   • {date} ({season}): {count} images")
 
 if __name__ == "__main__":
     add_metadata_to_manifest()
