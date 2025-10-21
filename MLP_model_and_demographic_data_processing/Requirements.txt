@@ -1,0 +1,3 @@
+To install the dependencies for this part of the code, run:
+
+pip install numpy pandas geopandas matplotlib torch pytorch-lightning
