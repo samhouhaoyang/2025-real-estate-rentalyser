@@ -1,6 +1,4 @@
-Here’s your **cleaned, professional, and well-formatted README** — consistent in structure, indentation, and tone throughout:
 
----
 
 # 🏙️ Rent Forecasting Project
 
