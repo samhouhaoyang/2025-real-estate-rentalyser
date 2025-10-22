@@ -1,6 +1,4 @@
-# Melbourne Real Estate Data Analysis Project
-
-## Project Overview
+# Data Collection Pipline
 
 This is a comprehensive Melbourne real estate data analysis project that combines OpenStreetMap (OSM) geographic data with real estate rental data to identify key factors affecting rental prices through statistical analysis methods.
 
