@@ -2,13 +2,14 @@
 
 # 🏙️ Rent Forecasting Project
 
-This repository contains all notebooks, scripts, and data pipelines for the **Melbourne Rent Forecasting Project**, covering end-to-end data collection, preprocessing, feature extraction, model training, and visualization.
+This repository contains all notebooks, scripts, and data pipelines for the **Melbourne Rent Forecasting Project**, covering end-to-end data collection, preprocessing, feature extraction, model training, and visualisation.
 
 ---
 
 ## 🚀 Getting Started
 
 1. Access the **Google Drive link** provided with this project and **download all required files**.
+   https://drive.google.com/drive/folders/1ADGGsyQeS4CNIh8Wci8nYDyMLHUlBGvd
 2. Place each file into the **corresponding folder with the same name** in your local GitHub repository.
 3. Once all files are correctly placed, you can run the following scripts locally **in the order specified below**.
 
