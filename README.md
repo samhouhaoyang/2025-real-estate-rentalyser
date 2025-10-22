@@ -270,5 +270,3 @@ This repository contains all notebooks, scripts, and data pipelines for the **Me
 ✅ **Tip:** Run all notebooks **from within their respective directories** to maintain correct relative paths.
 
 ---
-
-Would you like me to add a **table of contents** at the top (with clickable section links) to make this README easier to navigate on GitHub?
