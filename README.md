@@ -1,10 +1,22 @@
-# project-2-group-real-estate-industry-project8-2025
-project-2-group-real-estate-industry-project8-2025 created by GitHub Classroom
+## Real Estate Industry Project 2 (Group 8) (2025)
 
-## Real Estate Industry Project 8 (2025)
 
-End-to-end geo-vision pipeline for POI analysis, with notebooks and scripts for preprocessing, feature extraction, and analysis.
-Here’s your **cleaned, professional, and well-formatted README** — consistent in structure, indentation, and tone throughout:
+# 🏙️ Melbourne Rent Price Forecasting Project
+
+The **Melbourne Rent Forecasting Project** is an end-to-end data-driven initiative designed to **analyze and predict residential rent trends across Melbourne suburbs**. With the rapid growth of urban populations, changing housing markets, and socio-economic disparities, accurate rent forecasting has become critical for **investors, policymakers, and urban planners**.
+
+This project leverages **public datasets, geospatial information, and advanced machine learning techniques** to understand the drivers of rent changes, including:
+
+* Socio-economic factors (e.g., ICSEA scores, population density)
+* Crime statistics
+* Historical rental prices
+* Geospatial and satellite-derived features
+
+The repository integrates **data collection, preprocessing, feature engineering, and predictive modeling** (including SARIMAX and MLP models), along with **interactive geospatial visualizations** for suburb-level insights.
+
+By combining **statistical time-series modeling**, **neural network predictions**, and **geo-visual analysis**, this project aims to provide **reliable forecasts of rent growth** and highlight **spatial disparities** across Melbourne.
+
+
 ## ⚙️ Quick Start
 
 Clone the repository and install all dependencies from the combined requirements file:
@@ -22,13 +34,6 @@ source venv/bin/activate    # On Windows: venv\Scripts\activate
 pip install -r Requirements_Combined_Final.txt
 ```
 
-
-
-# 🏙️ Rent Forecasting Project
-
-This repository contains all notebooks, scripts, and data pipelines for the **Melbourne Rent Forecasting Project**, covering end-to-end data collection, preprocessing, feature extraction, model training, and visualization.
-
----
 
 ## 🚀 Getting Started
 
