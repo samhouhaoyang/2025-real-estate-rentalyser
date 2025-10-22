@@ -1,15 +1,38 @@
+# project-2-group-real-estate-industry-project8-2025
+project-2-group-real-estate-industry-project8-2025 created by GitHub Classroom
+
+## Real Estate Industry Project 8 (2025)
+
+End-to-end geo-vision pipeline for POI analysis, with notebooks and scripts for preprocessing, feature extraction, and analysis.
+Here’s your **cleaned, professional, and well-formatted README** — consistent in structure, indentation, and tone throughout:
+## ⚙️ Quick Start
+
+Clone the repository and install all dependencies from the combined requirements file:
+
+```bash
+# Clone the repository
+git clone https://github.com/<your-username>/melbourne_rent_forecasting.git
+cd melbourne_rent_forecasting
+
+# (Optional) Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate    # On Windows: venv\Scripts\activate
+
+# Install all dependencies
+pip install -r Requirements_Combined_Final.txt
+```
+
 
 
 # 🏙️ Rent Forecasting Project
 
-This repository contains all notebooks, scripts, and data pipelines for the **Melbourne Rent Forecasting Project**, covering end-to-end data collection, preprocessing, feature extraction, model training, and visualisation.
+This repository contains all notebooks, scripts, and data pipelines for the **Melbourne Rent Forecasting Project**, covering end-to-end data collection, preprocessing, feature extraction, model training, and visualization.
 
 ---
 
 ## 🚀 Getting Started
 
 1. Access the **Google Drive link** provided with this project and **download all required files**.
-   https://drive.google.com/drive/folders/1ADGGsyQeS4CNIh8Wci8nYDyMLHUlBGvd
 2. Place each file into the **corresponding folder with the same name** in your local GitHub repository.
 3. Once all files are correctly placed, you can run the following scripts locally **in the order specified below**.
 
