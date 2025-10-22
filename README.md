@@ -1,9 +1,3 @@
-# project-2-group-real-estate-industry-project8-2025
-project-2-group-real-estate-industry-project8-2025 created by GitHub Classroom
-
-## Real Estate Industry Project 8 (2025)
-
-End-to-end geo-vision pipeline for POI analysis, with notebooks and scripts for preprocessing, feature extraction, and analysis.
 Here’s your **cleaned, professional, and well-formatted README** — consistent in structure, indentation, and tone throughout:
 
 ---
