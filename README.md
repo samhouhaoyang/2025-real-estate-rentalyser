@@ -1,7 +1,4 @@
-## Real Estate Industry Project 2 (Group 8) (2025)
-
-
-# 🏙️ Melbourne Rent Price Forecasting Project
+# 🏙️ Melbourne Rent Price Forecasting Project (Group 8) (2025)
 
 The **Melbourne Rent Forecasting Project** is an end-to-end data-driven initiative designed to **analyze and predict residential rent trends across Melbourne suburbs**. With the rapid growth of urban populations, changing housing markets, and socio-economic disparities, accurate rent forecasting has become critical for **investors, policymakers, and urban planners**.
 
